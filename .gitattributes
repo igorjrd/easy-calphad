@@ -1,2 +1,4 @@
 # pycalphad's reader expects Unix line breaks.
 *.tdb text eol=lf
+# Runs on Linux (mybinder).
+binder/postBuild text eol=lf

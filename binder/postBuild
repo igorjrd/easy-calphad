@@ -1,0 +1,5 @@
+#!/bin/bash
+# Installs this repository. Done here, not in a requirements.txt, because postBuild
+# is guaranteed to run after all the files have been copied into the image.
+set -euo pipefail
+pip install --no-cache-dir .
