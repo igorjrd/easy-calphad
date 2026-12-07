@@ -1,0 +1,19 @@
+{#- Voilà's "lab" template with our favicon. -#}
+{%- extends 'voila/templates/lab/index.html.j2' -%}
+
+{#- A binary eutectic phase diagram. -#}
+{%- set favicon -%}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<rect width="32" height="32" rx="6" fill="#2b63b5"/>
+<g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 7Q9 17 18 21Q22 14 27 11"/>
+<path d="M5 21H27"/>
+<path d="M18 21V27"/>
+</g>
+</svg>
+{%- endset -%}
+
+{#- The base template declares an empty icon in this block. -#}
+{%- block body_header -%}
+{{ super() | replace('href="data:;base64,="', 'type="image/svg+xml" href="data:image/svg+xml,' ~ (favicon | urlencode) ~ '"') }}
+{%- endblock body_header -%}

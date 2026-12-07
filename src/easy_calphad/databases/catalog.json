@@ -1,0 +1,19 @@
+{
+  "databases": [
+    {
+      "name": "Steels - MatCalc mc_fe 2.062",
+      "url": "mc_fe_v2062.tdb",
+      "description": "Fe-based, 25 elements (ODbL, TU Wien)"
+    },
+    {
+      "name": "Aluminium alloys - MatCalc mc_al 2.037",
+      "url": "mc_al_v2037.tdb",
+      "description": "Al-based, 12 elements (ODbL, TU Wien)"
+    },
+    {
+      "name": "Nickel alloys - MatCalc mc_ni 2.036",
+      "url": "mc_ni_v2036.tdb",
+      "description": "Ni-based, 22 elements (ODbL, TU Wien)"
+    }
+  ]
+}

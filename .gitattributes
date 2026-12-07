@@ -1,0 +1,2 @@
+# pycalphad's reader expects Unix line breaks.
+*.tdb text eol=lf

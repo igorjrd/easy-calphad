@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "easy-calphad"
+version = "0.1.0"
+description = "Ready-to-use CALPHAD app: calphad-ipywidget with a catalog of open databases"
+readme = "README.md"
+requires-python = ">=3.11"
+# MIT for the code, ODbL for the bundled databases.
+license = "MIT AND ODbL-1.0"
+license-files = ["LICENSE", "src/easy_calphad/databases/NOTICE.md"]
+authors = [{ name = "Igor Jordão" }]
+keywords = ["calphad", "pycalphad", "thermodynamics", "phase diagram", "voila"]
+dependencies = [
+    "calphad-ipywidget>=0.1.0,<0.2",
+    "ipykernel>=6",
+    "jupyterlab>=4",
+    "voila>=0.5",
+]
+
+[project.scripts]
+easy-calphad = "easy_calphad.cli:main"
+
+[project.urls]
+Repository = "https://github.com/igorjrd/easy-calphad"
+
+# Voilà looks for templates in share/jupyter; app.ipynb selects this one (title icon).
+[tool.hatch.build.targets.wheel.shared-data]
+"voila-template" = "share/jupyter/voila/templates/easy-calphad"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore:The type definition character:UserWarning"]
