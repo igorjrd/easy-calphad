@@ -31,8 +31,15 @@ Repository = "https://github.com/igorjrd/easy-calphad"
 "voila-template" = "share/jupyter/voila/templates/easy-calphad"
 
 [dependency-groups]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "ruff>=0.9"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 filterwarnings = ["ignore:The type definition character:UserWarning"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint.per-file-ignores]
+# The notebook app.ipynb imports the package, which ruff reads as the module importing itself.
+"*.ipynb" = ["PLW0406"]

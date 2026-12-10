@@ -66,11 +66,16 @@ def test_own_database_comes_first(monkeypatch, tmp_path):
 def test_command_line(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     (tmp_path / "a.tdb").write_text("")
-    args = cli.build_parser().parse_args(["a.tdb", "--port", "9000", "--no-browser"])
-    assert args.databases == [str(tmp_path / "a.tdb")]
-    assert cli.command(args)[-3:] == [str(cli.NOTEBOOK), "--port=9000", "--no-browser"]
+    for prefix in ([], ["start"], ["run"]):
+        args = cli.parse_args([*prefix, "a.tdb", "--port", "9000", "--no-browser"])
+        assert args.command == "start"
+        assert args.databases == [str(tmp_path / "a.tdb")]
+        assert cli.command(args)[-3:] == [str(cli.NOTEBOOK), "--port=9000", "--no-browser"]
+    assert cli.parse_args([]).databases == []
+    lab = cli.parse_args(["lab"])
+    assert cli.command(lab)[2:4] == ["jupyterlab", str(cli.LAB_COPY)]
     with pytest.raises(SystemExit):
-        cli.build_parser().parse_args(["missing.tdb"])
+        cli.parse_args(["missing.tdb"])
 
 
 def test_voila_template_is_installed():

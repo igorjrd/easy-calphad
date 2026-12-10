@@ -37,7 +37,7 @@ UNSUPPORTED = re.compile(
     r"^[ \t]*(?:REFERENCE_ELEMENT|ADD_COMPOSITION_SET|ATTACH_CONTRIBUTION"
     # Parameter types that do not enter the Gibbs energy and pycalphad does not know.
     r"|PARAM(?:ETER)?[ \t]+(?:HMVA|SE)(?=[ \t(]))[^!]*!",
-    re.M,
+    re.MULTILINE,
 )
 # Typos in the published files: (wrong, right). Each one is listed in the file header.
 TYPOS = {
@@ -58,12 +58,12 @@ PATTERN_TYPOS = (
     (re.compile(r"6000\.00\.00(?=[ \t]+N)"), "6000.00", "limit 6000.00.00 -> 6000.00"),
     (re.compile(r"(\) 273\.00) 273(?=[ \t]+\+)"), r"\1", "repeated lower limit 273"),
     (re.compile(r"(; 6000\.00[ \t]+N) ; 6000\.00[ \t]+N"), r"\1", "repeated upper limit"),
-    (re.compile(r"\bREF:TEST\s+KOZE10\b", re.I), "REF:KOZE10", "two-word reference key"),
-    (re.compile(r"\bREF:[ \t]+(?=\w)", re.I), "REF:", "space inside reference key"),
+    (re.compile(r"\bREF:TEST\s+KOZE10\b", re.IGNORECASE), "REF:KOZE10", "two-word reference key"),
+    (re.compile(r"\bREF:[ \t]+(?=\w)", re.IGNORECASE), "REF:", "space inside reference key"),
     (re.compile(r"(: MN : B :)  > >> 1 !"), r"\1 !", "stray text after CONSTITUENT MNB4"),
 )
 ORDER_DISORDER = re.compile(
-    r"^[ \t]*ATTACH_CONTRIBUTION\s+(\w+)\s+(\w+)\s+ORDER_DISORDER\s*!", re.M
+    r"^[ \t]*ATTACH_CONTRIBUTION\s+(\w+)\s+(\w+)\s+ORDER_DISORDER\s*!", re.MULTILINE
 )
 
 
@@ -73,11 +73,11 @@ def comment_out(match: re.Match) -> str:
 
 def comment_references(text: str) -> str:
     """Comments out the free-text reference list at the end of the file."""
-    start = re.search(r"^(?:LIST_OF_REFERENCES|A00201-0)\b", text, re.M)
+    start = re.search(r"^(?:LIST_OF_REFERENCES|A00201-0)\b", text, re.MULTILINE)
     if not start:
         return text
     head, tail = text[: start.start()], text[start.start() :]
-    if re.search(r"^[ \t]*(?:PARAMETER|PHASE|FUNCTION|CONSTITUENT)\b", tail, re.M):
+    if re.search(r"^[ \t]*(?:PARAMETER|PHASE|FUNCTION|CONSTITUENT)\b", tail, re.MULTILINE):
         raise ValueError("Thermodynamic data found after the reference list")
     return head + "\n".join(f"$ {line}" for line in tail.split("\n"))
 
@@ -87,7 +87,7 @@ def remove_phase(text: str, phase: str) -> str:
     command = re.compile(
         rf"^[ \t]*(?:(?:PHASE|CONST\w*)[ \t]+{phase}(?![\w])|PARAM\w*[ \t]+\w+\({phase},"
         rf"|ATTACH_CONTRIBUTION[ \t]+{phase}(?![\w]))[^!]*!",
-        re.M,
+        re.MULTILINE,
     )
     text, count = command.subn(comment_out, text)
     if not count:
@@ -100,18 +100,18 @@ def adapt(text: str, removed: tuple[str, ...] | list[str] = ()) -> str:
     for phase in removed:
         text = remove_phase(text, phase)
     pairs = ORDER_DISORDER.findall(text)
-    attached = len(re.findall(r"^[ \t]*ATTACH_CONTRIBUTION\b", text, re.M))
+    attached = len(re.findall(r"^[ \t]*ATTACH_CONTRIBUTION\b", text, re.MULTILINE))
     if attached != len(pairs):
         raise ValueError("Unknown ATTACH_CONTRIBUTION variant")
     text = UNSUPPORTED.sub(comment_out, text)
 
-    used = set(re.findall(r"^[ \t]*TYPE_DEF\w*\s+(\S)", text, re.M))
+    used = set(re.findall(r"^[ \t]*TYPE_DEF\w*\s+(\S)", text, re.MULTILINE))
     free = (char for char in "ZXQJKWY" if char not in used)
     for ordered, disordered in pairs:
         char = next(free)
-        phase = re.compile(rf"^([ \t]*PHASE[ \t]+{ordered}[ \t]+)(%\S*)", re.M)
+        phase = re.compile(rf"^([ \t]*PHASE[ \t]+{ordered}[ \t]+)(%\S*)", re.MULTILINE)
         text, found = phase.subn(
-            lambda m: (
+            lambda m, char=char, ordered=ordered, disordered=disordered: (
                 f" TYPE_DEFINITION {char} GES AMEND_PHASE_DESCRIPTION {ordered} "
                 f"DIS_PART {disordered} !\n{m[1]}{m[2]}{char}"
             ),
