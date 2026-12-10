@@ -13,22 +13,25 @@ thermodynamic databases.
 **On your computer** — with [uv](https://docs.astral.sh/uv/):
 
 ```
-uvx --from git+https://github.com/igorjrd/easy-calphad easy-calphad
+uvx easy-calphad
 ```
 
 | Command | Effect |
 | --- | --- |
-| `easy-calphad` | opens the app (Voilà, no code visible) |
-| `easy-calphad my.tdb` | also loads your database (path or URL), and opens it first |
-| `easy-calphad --lab` | opens JupyterLab with `easy-calphad.ipynb`, to also use Python |
-| `easy-calphad --port 8888 --no-browser` | chooses the port, does not open the browser |
+| `easy-calphad` (or `start`, `run`) | opens the app (Voilà, no code visible) |
+| `easy-calphad start my.tdb` | also loads your database (path or URL), and opens it first |
+| `easy-calphad lab` | opens JupyterLab with `easy-calphad.ipynb`, to also use Python |
+| `easy-calphad start --port 8888 --no-browser` | chooses the port, does not open the browser |
+
+With `uvx`, each command is prefixed: `uvx easy-calphad start my.tdb`. The development
+version runs with `uvx --from git+https://github.com/igorjrd/easy-calphad easy-calphad`.
 
 **In a notebook**
 
 ```python
 from easy_calphad import app
 
-widget = app()          # or app("my.tdb")
+widget = app()  # or app("my.tdb")
 widget
 ```
 
