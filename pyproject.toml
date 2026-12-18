@@ -14,10 +14,10 @@ license-files = ["LICENSE", "src/easy_calphad/databases/NOTICE.md"]
 authors = [{ name = "Igor Jordão" }]
 keywords = ["calphad", "pycalphad", "thermodynamics", "phase diagram", "voila"]
 dependencies = [
-    "calphad-ipywidget>=0.1.0,<0.2",
-    "ipykernel>=6",
-    "jupyterlab>=4",
-    "voila>=0.5",
+    "calphad-ipywidget>=0.1.1,<0.2",
+    "ipykernel>=7",
+    "jupyterlab>=4.7",
+    "voila>=0.5.14",
 ]
 
 [project.scripts]
@@ -31,7 +31,7 @@ Repository = "https://github.com/igorjrd/easy-calphad"
 "voila-template" = "share/jupyter/voila/templates/easy-calphad"
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.9"]
+dev = ["pytest>=9", "ruff>=0.17"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
