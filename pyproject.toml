@@ -14,9 +14,11 @@ license-files = ["LICENSE", "src/easy_calphad/databases/NOTICE.md"]
 authors = [{ name = "Igor Jordão" }]
 keywords = ["calphad", "pycalphad", "thermodynamics", "phase diagram", "voila"]
 dependencies = [
-    "calphad-ipywidget>=0.1.1,<0.2",
+    "anywidget>=0.9",
+    "calphad-ipywidget>=0.2.0,<0.3",
     "ipykernel>=7",
     "jupyterlab>=4.7",
+    "psutil>=5.9",
     "voila>=0.5.14",
 ]
 

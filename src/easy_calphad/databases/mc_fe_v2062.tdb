@@ -12,6 +12,7 @@ $ - Typo fixed (2x): repeated lower limit 273
 $ - Typo fixed (2x): repeated upper limit
 $ - Typo fixed (4x): two-word reference key
 $ - Typo fixed (1x): stray text after CONSTITUENT MNB4
+$ - Typo fixed: 6000.00  N$ -> 6000.00  N
 $ - Phases for kinetic simulations commented out: BCC_DISL
 $ Gibbs energy and magnetic parameters are unchanged. License: see the original header below.
 $ ------------------------------------------------------------------------------
@@ -6662,7 +6663,7 @@ PARAMETER L(MNNI,MN:MN,NI;2) 273.00 -0.0625*GMNNI3#
  +0.09375*GMN2NI2#-0.0625*GMN3NI#-0.15625*LRMNNI#; 6000.00  N
 REF:244 !
 PARAMETER L(MNNI,MN,NI:NI;2) 273.00 -0.0625*GMNNI3#
-+0.09375*GMN2NI2#-0.0625*GMN3NI#-0.15625*LRMNNI#; 6000.00  N$
++0.09375*GMN2NI2#-0.0625*GMN3NI#-0.15625*LRMNNI#; 6000.00  N
 REF:244 !
 PARAMETER L(MNNI,NI:MN,NI;2) 273.00 -0.0625*GMNNI3#
  +0.09375*GMN2NI2#-0.0625*GMN3NI#-0.15625*LRMNNI#; 6000.00  N

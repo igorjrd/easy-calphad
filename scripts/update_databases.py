@@ -48,6 +48,8 @@ TYPOS = {
             "L(LAVES_PHASE,MN,TI:NI;0) 273.00 +70000; 6000.00  N",
             "L(LAVES_PHASE,MN,TI:NI;0) 273.00 +70000; 6000.00  N !",
         ),
+        # Stray "$": only a line that starts with it is a comment.
+        ("6000.00  N$", "6000.00  N"),
     ],
 }
 # Phases meant for MatCalc's kinetic simulations, which pycalphad would report as part

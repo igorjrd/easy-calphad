@@ -1,0 +1,58 @@
+.ec-monitor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 20px;
+  /* The width of the calculation widget below. */
+  max-width: 760px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--jp-ui-font-color1, inherit);
+}
+
+.ec-status {
+  margin-right: auto;
+}
+
+.ec-status::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #8a8f98;
+}
+
+.ec-monitor[data-state="ok"] .ec-status::before {
+  background: #2e9e52;
+}
+
+.ec-monitor[data-state="slow"] .ec-status::before {
+  background: #d9930d;
+}
+
+.ec-monitor[data-state="lost"] .ec-status {
+  color: #c62f2f;
+  font-weight: 600;
+}
+
+.ec-monitor[data-state="lost"] .ec-status::before {
+  background: #c62f2f;
+}
+
+.ec-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ec-meter meter {
+  width: 80px;
+}
+
+/* The numbers are old when the kernel is not answering. */
+.ec-monitor:not([data-state="ok"]) .ec-meter {
+  opacity: 0.45;
+}
