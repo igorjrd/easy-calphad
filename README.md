@@ -37,6 +37,13 @@ widget
 
 The returned object is a `CalphadWidget`; see calphad-ipywidget for its Python API.
 
+## Status line
+
+Above the app, a line shows whether the kernel (which does the calculations) answers, and
+the CPU and memory in use: those of the session on Binder, of the computer when local. It
+stops asking while the tab is hidden or after 5 minutes without use, so that a forgotten
+tab does not keep a Binder session alive.
+
 ## Databases
 
 | Database | Alloys |

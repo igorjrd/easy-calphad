@@ -817,9 +817,11 @@ name = "easy-calphad"
 version = "0.1.1"
 source = { editable = "." }
 dependencies = [
+    { name = "anywidget" },
     { name = "calphad-ipywidget" },
     { name = "ipykernel" },
     { name = "jupyterlab" },
+    { name = "psutil" },
     { name = "voila" },
 ]
 
@@ -831,9 +833,11 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "anywidget", specifier = ">=0.9" },
     { name = "calphad-ipywidget", specifier = ">=0.1.1,<0.2" },
     { name = "ipykernel", specifier = ">=7" },
     { name = "jupyterlab", specifier = ">=4.7" },
+    { name = "psutil", specifier = ">=5.9" },
     { name = "voila", specifier = ">=0.5.14" },
 ]
 
